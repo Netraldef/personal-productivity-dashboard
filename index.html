@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f5f1" />
+    <meta name="description" content="A calm space to plan tasks, focus, and get to your favorite websites." />
+    <title>Daylight — Personal Productivity Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#main-content" aria-label="Daylight dashboard home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 4.5v4M16 23.5v4M27.5 16h-4M8.5 16h-4M24.13 7.87l-2.83 2.83M10.7 21.3l-2.83 2.83m16.26 0-2.83-2.83M10.7 10.7 7.87 7.87" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <circle cx="16" cy="16" r="5.5" stroke="currentColor" stroke-width="2" />
+            </svg>
+          </span>
+          <span class="brand-name">daylight<span class="brand-period">.</span></span>
+        </a>
+        <p class="local-note"><span class="status-dot" aria-hidden="true"></span> Your personal workspace</p>
+      </header>
+
+      <main id="main-content">
+        <section class="welcome-card" aria-labelledby="greeting-heading">
+          <div class="welcome-copy">
+            <p class="eyebrow" id="current-date">Your day, at a glance</p>
+            <h1 id="greeting-heading">
+              <span id="greeting-text">Good morning,</span>
+              <button class="name-trigger" id="user-name-trigger" type="button" aria-label="Edit your name">Friend</button>
+            </h1>
+            <p class="welcome-subtitle">A little progress each day adds up.</p>
+
+            <form class="name-form" id="name-form" hidden>
+              <label class="visually-hidden" for="name-input">Your name</label>
+              <input id="name-input" name="name" type="text" maxlength="40" autocomplete="name" placeholder="What should we call you?" />
+              <button class="button button-light button-small" type="submit">Save</button>
+              <button class="icon-button name-cancel" id="name-cancel" type="button" aria-label="Cancel name edit">×</button>
+            </form>
+            <p class="form-message name-message" id="name-message" role="status" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="clock-block" aria-label="Local time">
+            <span class="clock-label">LOCAL TIME</span>
+            <time class="clock-time" id="clock-time">00:00:00</time>
+            <span class="clock-caption">Take a breath. You’ve got this.</span>
+          </div>
+          <span class="welcome-orbit orbit-one" aria-hidden="true"></span>
+          <span class="welcome-orbit orbit-two" aria-hidden="true"></span>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="panel tasks-panel" aria-labelledby="tasks-heading">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">MAKE IT HAPPEN</p>
+                <h2 id="tasks-heading">Today’s tasks</h2>
+              </div>
+              <span class="count-pill" id="task-count">0 tasks</span>
+            </div>
+
+            <form class="task-form" id="task-form" novalidate>
+              <label class="visually-hidden" for="task-input">Add a task</label>
+              <input id="task-input" name="task" type="text" maxlength="160" placeholder="What needs your attention?" autocomplete="off" />
+              <button class="button button-primary add-task-button" type="submit">
+                <span aria-hidden="true">＋</span><span>Add task</span>
+              </button>
+            </form>
+            <p class="form-message" id="task-message" role="status" aria-live="polite" hidden></p>
+            <ul class="task-list" id="task-list" aria-label="Your tasks"></ul>
+            <div class="empty-state" id="task-empty-state">
+              <span class="empty-icon" aria-hidden="true">✳</span>
+              <p>Your list is clear.</p>
+              <span>Add a task to get started.</span>
+            </div>
+          </section>
+
+          <div class="side-column">
+            <section class="panel timer-panel" aria-labelledby="timer-heading">
+              <div class="panel-heading timer-heading-row">
+                <div>
+                  <p class="eyebrow">FOCUS SESSION</p>
+                  <h2 id="timer-heading">Pomodoro timer</h2>
+                </div>
+                <span class="timer-sun" aria-hidden="true">☼</span>
+              </div>
+              <div class="timer-face">
+                <span class="timer-time" id="timer-time" role="timer" aria-label="25 minutes remaining">25:00</span>
+                <span class="timer-caption" id="timer-caption">Ready when you are</span>
+              </div>
+              <div class="timer-controls" aria-label="Timer controls">
+                <button class="button button-primary timer-start" id="timer-start" type="button">Start focus</button>
+                <button class="button button-secondary" id="timer-stop" type="button" disabled>Stop</button>
+                <button class="button button-quiet" id="timer-reset" type="button">Reset</button>
+              </div>
+              <p class="timer-notice" id="timer-notice" role="status" aria-live="polite" hidden>Session complete. Take a well-earned break.</p>
+            </section>
+
+            <section class="panel links-panel" aria-labelledby="links-heading">
+              <div class="panel-heading links-heading-row">
+                <div>
+                  <p class="eyebrow">ONE CLICK AWAY</p>
+                  <h2 id="links-heading">Quick links</h2>
+                </div>
+                <span class="link-spark" aria-hidden="true">↗</span>
+              </div>
+              <ul class="quick-link-list" id="quick-link-list" aria-label="Saved websites"></ul>
+              <form class="link-form" id="link-form" novalidate>
+                <label class="visually-hidden" for="link-name-input">Website name</label>
+                <input id="link-name-input" name="linkName" type="text" maxlength="40" placeholder="Website name" autocomplete="off" />
+                <label class="visually-hidden" for="link-url-input">Website URL</label>
+                <input id="link-url-input" name="linkUrl" type="text" inputmode="url" maxlength="500" placeholder="website.com" autocomplete="url" />
+                <button class="button button-outline add-link-button" type="submit" aria-label="Add quick link">＋</button>
+              </form>
+              <p class="form-message" id="link-message" role="status" aria-live="polite" hidden></p>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <footer class="page-footer">
+        <span>Made for a more mindful workday.</span>
+        <span><span class="footer-sun" aria-hidden="true">✳</span> Everything stays on this device</span>
+      </footer>
+    </div>
+  </body>
+</html>
